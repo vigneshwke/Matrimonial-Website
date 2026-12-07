@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us – ShaadiMatch | Data Alcott Systems</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/icons/logo.svg" alt="ShaadiMatch Logo">
+        <div>Shaadi<span>Match</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="profiles.html" class="nav-link">Browse Profiles</a>
+        <a href="interests.html" class="nav-link">Interests & Matches <span class="badge-count" data-interest-badge>0</span></a>
+        <a href="messages.html" class="nav-link">Messages <span class="badge-count" data-message-badge>0</span></a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+        <div id="navAuthArea"></div>
+        <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="profiles.html" class="nav-link">Browse Profiles</a>
+    <a href="interests.html" class="nav-link">Interests & Matches</a>
+    <a href="messages.html" class="nav-link">Messages</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div id="mobileAuthArea" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;"></div>
+  </div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Contact ShaadiMatch Support</h1>
+      <p>Have questions about profiles, verification, or matchmaking assistance? Our team is here to help.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items:start;">
+        <!-- Contact Form -->
+        <div class="card">
+          <h2 class="mb-2">Send Us a Message</h2>
+          <p class="text-muted mb-3">Fill out the form below and our support desk will respond within 24 hours.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-group mb-2">
+              <label for="cName">Your Name *</label>
+              <input type="text" id="cName" class="form-control" placeholder="e.g. Lakshmi Narayanan" required>
+              <span class="form-error" id="errCName"></span>
+            </div>
+            <div class="form-group mb-2">
+              <label for="cEmail">Email Address *</label>
+              <input type="email" id="cEmail" class="form-control" placeholder="name@example.com" required>
+              <span class="form-error" id="errCEmail"></span>
+            </div>
+            <div class="form-group mb-2">
+              <label for="cSubject">Subject *</label>
+              <input type="text" id="cSubject" class="form-control" placeholder="e.g. Profile Verification Help" required>
+              <span class="form-error" id="errCSubject"></span>
+            </div>
+            <div class="form-group mb-3">
+              <label for="cMessage">Message *</label>
+              <textarea id="cMessage" rows="5" class="form-control" placeholder="How can we assist you?" required></textarea>
+              <span class="form-error" id="errCMessage"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Details & FAQ -->
+        <div style="display:flex;flex-direction:column;gap:22px;">
+          <div class="card">
+            <h3 class="mb-3"><i class="fa-solid fa-address-book text-primary"></i> Contact Information</h3>
+            <ul class="profile-meta-list" style="gap:14px;">
+              <li><i class="fa-solid fa-building"></i> <div><strong>Data Alcott Systems – ShaadiMatch HQ</strong><br>42 Usman Road, T. Nagar, Chennai – 600017</div></li>
+              <li><i class="fa-solid fa-phone"></i> <div><strong>Relationship Helpline</strong><br>+91 44 2815 9000 (Mon–Sat, 9 AM – 7 PM)</div></li>
+              <li><i class="fa-solid fa-envelope"></i> <div><strong>Email Support</strong><br>support@shaadimatch.in</div></li>
+            </ul>
+            <div class="social-row">
+              <a href="#contactForm" class="social-icon" style="background:var(--primary);" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#contactForm" class="social-icon" style="background:var(--primary);" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#contactForm" class="social-icon" style="background:var(--primary);" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#contactForm" class="social-icon" style="background:var(--primary);" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="mb-2">Frequently Asked Questions</h3>
+            <div class="accordion-item open">
+              <button type="button" class="accordion-btn">How does Mutual Match work? <i class="fa-solid fa-chevron-down"></i></button>
+              <div class="accordion-body">When you send an interest and the other member accepts — or you accept an incoming interest — a Mutual Match is created and chat unlocks automatically.</div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-btn">Is my data stored securely? <i class="fa-solid fa-chevron-down"></i></button>
+              <div class="accordion-body">All profile, interest, shortlist, and chat data in this frontend application is safely stored in your browser's localStorage without external sharing.</div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-btn">How accurate is the Horoscope Simulation? <i class="fa-solid fa-chevron-down"></i></button>
+              <div class="accordion-body">Our built-in Porutham & Ashtakoota module demonstrates traditional South Indian matching metrics using Rashi and Nakshatra attributes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 ShaadiMatch • Data Alcott Systems (WD-MAT-001).</span>
+        <span><a href="index.html">Home</a> • <a href="about.html">About Us</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // FAQ Accordion
+      document.querySelectorAll('.accordion-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.parentElement.classList.toggle('open');
+        });
+      });
+
+      // Contact Form Validation & Submission
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value.trim();
+        const email = document.getElementById('cEmail').value.trim();
+        const subject = document.getElementById('cSubject').value.trim();
+        const message = document.getElementById('cMessage').value.trim();
+
+        document.getElementById('errCName').textContent = name ? '' : 'Please enter your name.';
+        document.getElementById('errCEmail').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Enter a valid email address.';
+        document.getElementById('errCSubject').textContent = subject ? '' : 'Please provide a subject.';
+        document.getElementById('errCMessage').textContent = message.length >= 10 ? '' : 'Message must be at least 10 characters.';
+
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !subject || message.length < 10) {
+          window.ShaadiApp.showToast('Please fix the errors in the contact form.', 'warning');
+          return;
+        }
+
+        const inquiries = window.ShaadiApp.getStorage(window.ShaadiApp.STORAGE_KEYS.INQUIRIES, []);
+        inquiries.push({ name, email, subject, message, date: new Date().toISOString() });
+        window.ShaadiApp.setStorage(window.ShaadiApp.STORAGE_KEYS.INQUIRIES, inquiries);
+        form.reset();
+        window.ShaadiApp.showToast('Thank you! Your inquiry has been received by our Chennai support team.', 'success');
+      });
+    });
+  </script>
+</body>
+</html>

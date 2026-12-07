@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShaadiMatch – Find Your Perfect Life Partner</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-heart"><i class="fa-solid fa-heart"></i></div>
+    <p class="font-display" style="font-size:1.1rem;">ShaadiMatch</p>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/icons/logo.svg" alt="ShaadiMatch Logo">
+        <div>Shaadi<span>Match</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="profiles.html" class="nav-link">Browse Profiles</a>
+        <a href="interests.html" class="nav-link">Interests & Matches <span class="badge-count" data-interest-badge>0</span></a>
+        <a href="messages.html" class="nav-link">Messages <span class="badge-count" data-message-badge>0</span></a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <div id="navAuthArea"></div>
+        <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Open Navigation Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="profiles.html" class="nav-link">Browse Profiles</a>
+    <a href="interests.html" class="nav-link">Interests & Matches</a>
+    <a href="messages.html" class="nav-link">Messages</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="about.html" class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link">Contact Us</a>
+    <div id="mobileAuthArea" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;"></div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-pill">
+          <i class="fa-solid fa-shield-heart"></i> Trusted South Indian Matrimony • Data Alcott Systems
+        </div>
+        <h1>Find Your Perfect Life Partner</h1>
+        <p class="hero-subtitle">Your journey towards forever begins here.</p>
+
+        <!-- Quick Search Form -->
+        <form id="homeSearchForm" class="hero-search-card">
+          <div class="hero-search-grid">
+            <div class="form-group">
+              <label for="hsGender">Looking For</label>
+              <select id="hsGender" class="form-control">
+                <option value="">Any Profile</option>
+                <option value="Female">Bride (Female)</option>
+                <option value="Male">Groom (Male)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="hsAge">Age Group</label>
+              <select id="hsAge" class="form-control">
+                <option value="">All Ages (21-35)</option>
+                <option value="21-25">21 to 25 yrs</option>
+                <option value="25-29">25 to 29 yrs</option>
+                <option value="28-35">28 to 35 yrs</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="hsReligion">Religion</label>
+              <select id="hsReligion" class="form-control">
+                <option value="">All Religions</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Christian">Christian</option>
+                <option value="Muslim">Muslim</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="hsTongue">Mother Tongue</label>
+              <select id="hsTongue" class="form-control">
+                <option value="">All Languages</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Urdu">Urdu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="hsLocation">Location</label>
+              <select id="hsLocation" class="form-control">
+                <option value="">All Cities</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Coimbatore">Coimbatore</option>
+                <option value="Kochi">Kochi</option>
+                <option value="Madurai">Madurai</option>
+                <option value="Mysuru">Mysuru</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-magnifying-glass"></i> Search Matches
+            </button>
+          </div>
+        </form>
+
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>50,000+</strong><span>Verified South Indian Profiles</span></div>
+          <div class="hero-stat"><strong>12,400+</strong><span>Happy Marriages</span></div>
+          <div class="hero-stat"><strong>100%</strong><span>ID & Phone Screening</span></div>
+          <div class="hero-stat"><strong>36 Gunas</strong><span>Instant Horoscope Check</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Profiles -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow"><i class="fa-solid fa-sparkles"></i> Handpicked For You</span>
+          <h2 class="section-title">Featured Verified Profiles</h2>
+          <p class="section-subtitle">Explore accomplished brides and grooms from respected South Indian families across Tamil Nadu, Karnataka, Kerala, and Telangana.</p>
+        </div>
+        <div class="profiles-grid" id="featuredProfilesGrid"></div>
+        <div class="text-center mt-4">
+          <a href="profiles.html" class="btn btn-outline btn-lg"><i class="fa-solid fa-users"></i> Explore All 14+ Profiles</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How ShaadiMatch Works -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow"><i class="fa-solid fa-route"></i> Simple & Seamless</span>
+          <h2 class="section-title">How ShaadiMatch Works</h2>
+          <p class="section-subtitle">Four thoughtful steps designed to help you and your family find a lifelong companion with confidence.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card step-card">
+            <div class="step-number"><i class="fa-solid fa-user-plus"></i></div>
+            <h3>1. Create Your Profile</h3>
+            <p>Complete our guided 4-step registration covering personal, family, career, and partner preferences.</p>
+          </div>
+          <div class="card step-card">
+            <div class="step-number"><i class="fa-solid fa-sliders"></i></div>
+            <h3>2. Smart Discovery</h3>
+            <p>Filter verified profiles by mother tongue, caste, education, profession, and city in real time.</p>
+          </div>
+          <div class="card step-card">
+            <div class="step-number"><i class="fa-solid fa-star-and-crescent"></i></div>
+            <h3>3. Horoscope & Interest</h3>
+            <p>Simulate Ashtakoota & Porutham compatibility and send interests with one click.</p>
+          </div>
+          <div class="card step-card">
+            <div class="step-number"><i class="fa-solid fa-comments"></i></div>
+            <h3>4. Match & Connect</h3>
+            <p>When both families accept, unlock mutual match chat and take the next step towards forever.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow"><i class="fa-solid fa-rings-wedding"></i> Real Unions</span>
+          <h2 class="section-title">Heartwarming Success Stories</h2>
+          <p class="section-subtitle">Thousands of couples found their soulmates through ShaadiMatch's blend of tradition and modern compatibility.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card story-card">
+            <div class="story-card-img">
+              <img src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=800&q=80" alt="Vikram and Deepika" onerror="this.onerror=null; this.src='assets/images/couple-fallback.svg';">
+              <span class="story-date">Married Dec 2025</span>
+            </div>
+            <div class="story-card-body">
+              <h3>Vikram & Deepika</h3>
+              <p class="story-loc"><i class="fa-solid fa-location-dot"></i> Chennai, Tamil Nadu</p>
+              <p>"Our families connected over our shared love for Mylapore Carnatic concerts and filter coffee. Horoscope matching sealed our confidence!"</p>
+            </div>
+          </article>
+
+          <article class="card story-card">
+            <div class="story-card-img">
+              <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80" alt="Rohan and Shruti" onerror="this.onerror=null; this.src='assets/images/couple-fallback.svg';">
+              <span class="story-date">Married Feb 2026</span>
+            </div>
+            <div class="story-card-body">
+              <h3>Rohan & Shruti</h3>
+              <p class="story-loc"><i class="fa-solid fa-location-dot"></i> Bengaluru, Karnataka</p>
+              <p>"ShaadiMatch's advanced filters helped us find each other right here in Bengaluru. From our first chat to our wedding, everything felt effortless."</p>
+            </div>
+          </article>
+
+          <article class="card story-card">
+            <div class="story-card-img">
+              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Siddharth and Kavya" onerror="this.onerror=null; this.src='assets/images/couple-fallback.svg';">
+              <span class="story-date">Married May 2026</span>
+            </div>
+            <div class="story-card-body">
+              <h3>Siddharth & Kavya</h3>
+              <p class="story-loc"><i class="fa-solid fa-location-dot"></i> Hyderabad, Telangana</p>
+              <p>"Both our parents loved the verified family details and respectful communication tools. Forever grateful to ShaadiMatch!"</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Benefits -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow"><i class="fa-solid fa-crown"></i> Why ShaadiMatch</span>
+          <h2 class="section-title">Premium Membership Benefits</h2>
+          <p class="section-subtitle">Designed for families and professionals who value authenticity, privacy, and thoughtful matchmaking.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card benefit-card">
+            <div class="benefit-icon"><i class="fa-solid fa-shield-check"></i></div>
+            <div>
+              <h3>100% Verified Profiles</h3>
+              <p class="text-muted mt-1">Every profile goes through multi-point identity verification for complete peace of mind.</p>
+            </div>
+          </div>
+          <div class="card benefit-card">
+            <div class="benefit-icon"><i class="fa-solid fa-lock"></i></div>
+            <div>
+              <h3>Privacy & Contact Control</h3>
+              <p class="text-muted mt-1">Your phone and email remain protected until you accept a Mutual Match.</p>
+            </div>
+          </div>
+          <div class="card benefit-card">
+            <div class="benefit-icon"><i class="fa-solid fa-star"></i></div>
+            <div>
+              <h3>Instant Horoscope Match</h3>
+              <p class="text-muted mt-1">Run instant Ashtakoota and South Indian Porutham compatibility reports directly on any profile.</p>
+            </div>
+          </div>
+          <div class="card benefit-card">
+            <div class="benefit-icon"><i class="fa-solid fa-comments"></i></div>
+            <div>
+              <h3>Real-Time Match Chat</h3>
+              <p class="text-muted mt-1">Connect seamlessly with mutual matches through our built-in conversation suite.</p>
+            </div>
+          </div>
+          <div class="card benefit-card">
+            <div class="benefit-icon"><i class="fa-solid fa-heart"></i></div>
+            <div>
+              <h3>Unlimited Shortlisting</h3>
+              <p class="text-muted mt-1">Save favorite profiles to your wishlist and compare family & career details anytime.</p>
+            </div>
+          </div>
+          <div class="card benefit-card">
+            <div class="benefit-icon"><i class="fa-solid fa-headset"></i></div>
+            <div>
+              <h3>Dedicated Family Support</h3>
+              <p class="text-muted mt-1">Friendly relationship advisors across Chennai, Bengaluru, and Hyderabad.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <span class="badge badge-gold mb-2"><i class="fa-solid fa-sparkles"></i> Free Registration</span>
+            <h2>Ready to Meet Your Life Partner?</h2>
+            <p>Join thousands of verified South Indian brides and grooms on ShaadiMatch today. Registration takes less than 2 minutes.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="register.html" class="btn btn-gold btn-lg"><i class="fa-solid fa-user-plus"></i> Register Free Now</a>
+            <a href="profiles.html" class="btn btn-outline btn-lg" style="border-color:#fff;color:#fff;">Browse Profiles</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="color:#fff;">
+            <img src="assets/icons/logo.svg" alt="ShaadiMatch">
+            <div>Shaadi<span>Match</span></div>
+          </a>
+          <p class="mt-2" style="font-size:0.92rem;">ShaadiMatch is a premier South Indian matrimonial platform crafted by <strong>Data Alcott Systems</strong> (Task ID: WD-MAT-001), uniting tradition with modern matchmaking.</p>
+          <div class="social-row">
+            <a href="contact.html" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="contact.html" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="contact.html" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="contact.html" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="profiles.html">Browse Profiles</a></li>
+            <li><a href="interests.html">Interests & Matches</a></li>
+            <li><a href="messages.html">Messages</a></li>
+            <li><a href="dashboard.html">User Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About ShaadiMatch</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="register.html">Register Free</a></li>
+            <li><a href="login.html">Member Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help & Support</h4>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-phone text-gold"></i> +91 44 2815 9000</li>
+            <li><i class="fa-solid fa-envelope text-gold"></i> support@shaadimatch.in</li>
+            <li><i class="fa-solid fa-location-dot text-gold"></i> T. Nagar, Chennai, Tamil Nadu</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ShaadiMatch • Data Alcott Systems (WD-MAT-001). All rights reserved.</span>
+        <span>Built with HTML5, CSS3 & Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/script.js"></script>
+  <script src="js/profiles.js"></script>
+  <script src="js/interests.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Verified Profiles & Advanced Search – ShaadiMatch</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/icons/logo.svg" alt="ShaadiMatch Logo">
+        <div>Shaadi<span>Match</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="profiles.html" class="nav-link">Browse Profiles</a>
+        <a href="interests.html" class="nav-link">Interests & Matches <span class="badge-count" data-interest-badge>0</span></a>
+        <a href="messages.html" class="nav-link">Messages <span class="badge-count" data-message-badge>0</span></a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+        <div id="navAuthArea"></div>
+        <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="profiles.html" class="nav-link">Browse Profiles</a>
+    <a href="interests.html" class="nav-link">Interests & Matches</a>
+    <a href="messages.html" class="nav-link">Messages</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div id="mobileAuthArea" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;"></div>
+  </div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Discover Compatible Profiles</h1>
+      <p>Use dynamic filters below to search verified South Indian brides & grooms by age, community, education, and city.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="search-layout">
+        <!-- Advanced Search Sidebar -->
+        <aside class="filter-sidebar">
+          <div class="filter-header">
+            <h3><i class="fa-solid fa-sliders text-primary"></i> Advanced Filters</h3>
+            <button type="button" id="resetFiltersBtn" class="btn btn-ghost btn-sm">Reset</button>
+          </div>
+
+          <form id="advancedFilterForm">
+            <div class="filter-group form-group">
+              <label for="fKeyword">Search Keyword</label>
+              <input type="text" id="fKeyword" class="form-control" placeholder="Name, city, role, caste...">
+            </div>
+
+            <div class="filter-group form-group">
+              <label>Age Range</label>
+              <div class="age-range-row">
+                <input type="number" id="fMinAge" class="form-control" value="21" min="18" max="60" aria-label="Minimum Age">
+                <span>to</span>
+                <input type="number" id="fMaxAge" class="form-control" value="35" min="18" max="65" aria-label="Maximum Age">
+              </div>
+            </div>
+
+            <div class="filter-group form-group">
+              <label for="fGender">Gender</label>
+              <select id="fGender" class="form-control">
+                <option value="">All Genders</option>
+                <option value="Female">Bride (Female)</option>
+                <option value="Male">Groom (Male)</option>
+              </select>
+            </div>
+
+            <div class="filter-group form-group">
+              <label for="fReligion">Religion</label>
+              <select id="fReligion" class="form-control">
+                <option value="">All Religions</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Christian">Christian</option>
+                <option value="Muslim">Muslim</option>
+              </select>
+            </div>
+
+            <div class="filter-group form-group">
+              <label for="fCaste">Caste / Community</label>
+              <select id="fCaste" class="form-control">
+                <option value="">All Castes</option>
+                <option value="Iyer">Iyer</option>
+                <option value="Iyengar">Iyengar</option>
+                <option value="Mudaliar">Mudaliar</option>
+                <option value="Nair">Nair</option>
+                <option value="Reddy">Reddy</option>
+                <option value="Naidu">Naidu</option>
+                <option value="Pillai">Pillai</option>
+                <option value="Menon">Menon</option>
+                <option value="Gowda">Gowda</option>
+                <option value="CSI">CSI</option>
+                <option value="Sunni">Sunni</option>
+              </select>
+            </div>
+
+            <div class="filter-group form-group">
+              <label for="fTongue">Mother Tongue</label>
+              <select id="fTongue" class="form-control">
+                <option value="">All Languages</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Urdu">Urdu</option>
+              </select>
+            </div>
+
+            <div class="filter-group form-group">
+              <label for="fEducation">Education</label>
+              <select id="fEducation" class="form-control">
+                <option value="">All Degrees</option>
+                <option value="B.Tech / B.E.">B.Tech / B.E.</option>
+                <option value="M.Tech / M.S.">M.Tech / M.S.</option>
+                <option value="MBA">MBA</option>
+                <option value="MBBS / MD">MBBS / MD</option>
+                <option value="CA / Finance">CA / Finance</option>
+                <option value="B.Arch / M.Sc">B.Arch / M.Sc</option>
+                <option value="PhD">PhD</option>
+              </select>
+            </div>
+
+            <div class="filter-group form-group">
+              <label for="fOccupation">Occupation</label>
+              <select id="fOccupation" class="form-control">
+                <option value="">All Occupations</option>
+                <option value="Software / IT">Software / IT</option>
+                <option value="Doctor / Medical">Doctor / Medical</option>
+                <option value="Finance / Banking">Finance / Banking</option>
+                <option value="Engineering / Architecture">Engineering / Architecture</option>
+                <option value="Research / Design">Research / Design</option>
+              </select>
+            </div>
+
+            <div class="filter-group form-group">
+              <label for="fLocation">Location / City</label>
+              <select id="fLocation" class="form-control">
+                <option value="">All Locations</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Kochi">Kochi</option>
+                <option value="Coimbatore">Coimbatore</option>
+                <option value="Madurai">Madurai</option>
+                <option value="Tiruchirappalli">Tiruchirappalli</option>
+                <option value="Nagercoil">Nagercoil</option>
+                <option value="Trivandrum">Trivandrum</option>
+                <option value="Mysuru">Mysuru</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-2" style="width:100%;">
+              <i class="fa-solid fa-filter"></i> Apply Filters
+            </button>
+          </form>
+        </aside>
+
+        <!-- Results Grid -->
+        <div>
+          <div class="results-toolbar">
+            <span id="resultsCountText">Loading profiles...</span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <label for="sortProfilesSelect" style="font-size:0.86rem;font-weight:600;">Sort by:</label>
+              <select id="sortProfilesSelect" class="form-control" style="width:auto;padding:7px 12px;">
+                <option value="featured">Featured First</option>
+                <option value="age_asc">Age: Youngest First</option>
+                <option value="age_desc">Age: Oldest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="profiles-grid" id="profilesListingGrid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 ShaadiMatch • Data Alcott Systems (WD-MAT-001).</span>
+        <span><a href="index.html">Home</a> • <a href="interests.html">Interests & Matches</a> • <a href="contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="js/script.js"></script>
+  <script src="js/profiles.js"></script>
+  <script src="js/interests.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

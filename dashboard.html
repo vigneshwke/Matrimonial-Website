@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard – ShaadiMatch</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/icons/logo.svg" alt="ShaadiMatch Logo">
+        <div>Shaadi<span>Match</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="profiles.html" class="nav-link">Browse Profiles</a>
+        <a href="interests.html" class="nav-link">Interests & Matches <span class="badge-count" data-interest-badge>0</span></a>
+        <a href="messages.html" class="nav-link">Messages <span class="badge-count" data-message-badge>0</span></a>
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+        <div id="navAuthArea"></div>
+        <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="profiles.html" class="nav-link">Browse Profiles</a>
+    <a href="interests.html" class="nav-link">Interests & Matches</a>
+    <a href="messages.html" class="nav-link">Messages</a>
+    <a href="dashboard.html" class="nav-link active">Dashboard</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div id="mobileAuthArea" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;"></div>
+  </div>
+
+  <main class="section" style="padding-top:34px;">
+    <div class="container" id="dashboardRoot">
+      <!-- Welcome & Completion Banner -->
+      <div class="dashboard-hero">
+        <div>
+          <span class="badge badge-gold mb-1"><i class="fa-solid fa-crown"></i> ShaadiMatch Member Portal</span>
+          <h2 id="dashWelcomeName">Welcome</h2>
+          <p id="dashSubMeta" style="color:rgba(255,255,255,0.82);"></p>
+        </div>
+        <div class="completion-card">
+          <div class="completion-circle" id="completionCircle">
+            <span id="completionPctText">75%</span>
+          </div>
+          <div>
+            <strong>Profile Completion</strong>
+            <p style="font-size:0.82rem;color:rgba(255,255,255,0.8);">Complete profiles get 3x more matches</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Counters -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);"><i class="fa-regular fa-eye"></i></div>
+          <div><div class="kpi-value" id="kpiViews">0</div><div class="kpi-label">Profile Views</div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:var(--info-soft);color:var(--info);"><i class="fa-solid fa-paper-plane"></i></div>
+          <div><div class="kpi-value" id="kpiSent">0</div><div class="kpi-label">Sent Interests</div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:var(--gold-soft);color:var(--warning);"><i class="fa-solid fa-inbox"></i></div>
+          <div><div class="kpi-value" id="kpiReceived">0</div><div class="kpi-label">Received Interests</div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:var(--success-soft);color:var(--success);"><i class="fa-solid fa-heart"></i></div>
+          <div><div class="kpi-value" id="kpiMatches">0</div><div class="kpi-label">Mutual Matches</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2 mb-4">
+        <!-- Recent Messages -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;" class="mb-3">
+            <h3><i class="fa-solid fa-comments text-primary"></i> Recent Messages</h3>
+            <a href="messages.html" class="btn btn-ghost btn-sm">Open Inbox</a>
+          </div>
+          <div id="dashRecentMessages"></div>
+        </div>
+
+        <!-- Account Settings -->
+        <div class="card">
+          <h3 class="mb-3"><i class="fa-solid fa-gear text-primary"></i> Account Settings</h3>
+          <form id="accountSettingsForm">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="setFullName">Full Name</label>
+                <input type="text" id="setFullName" class="form-control" placeholder="Your Full Name">
+              </div>
+              <div class="form-group">
+                <label for="setLocation">City</label>
+                <input type="text" id="setLocation" class="form-control" placeholder="Chennai">
+              </div>
+              <div class="form-group">
+                <label for="setPhone">Phone</label>
+                <input type="tel" id="setPhone" class="form-control" placeholder="+91 98401 22450">
+              </div>
+              <div class="form-group">
+                <label for="setOccupation">Occupation</label>
+                <input type="text" id="setOccupation" class="form-control" placeholder="Software Engineer">
+              </div>
+            </div>
+            <div class="form-group mt-2">
+              <label for="setAbout">About Bio</label>
+              <textarea id="setAbout" rows="2" class="form-control" placeholder="Update your introduction..."></textarea>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px;">
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;">
+                <input type="checkbox" id="setShowContact" checked> Allow Mutual Matches to view contact
+              </label>
+              <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Shortlisted Profiles -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;" class="mb-3">
+          <div>
+            <h3><i class="fa-solid fa-heart text-primary"></i> Shortlisted Profiles</h3>
+            <p class="text-muted" style="font-size:0.9rem;">Profiles you saved to review with your family.</p>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <a href="interests.html" class="btn btn-outline btn-sm">Manage Interests</a>
+            <a href="profiles.html" class="btn btn-primary btn-sm">Find More Matches</a>
+          </div>
+        </div>
+        <div id="dashShortlistedGrid"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 ShaadiMatch • Data Alcott Systems (WD-MAT-001).</span>
+        <span><a href="profiles.html">Profiles</a> • <a href="interests.html">Matches</a> • <a href="messages.html">Messages</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="js/script.js"></script>
+  <script src="js/profiles.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/interests.js"></script>
+</body>
+</html>

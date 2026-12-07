@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Matrimonial Profile – ShaadiMatch</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/icons/logo.svg" alt="ShaadiMatch Logo">
+        <div>Shaadi<span>Match</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="profiles.html" class="nav-link">Browse Profiles</a>
+        <a href="interests.html" class="nav-link">Interests & Matches <span class="badge-count" data-interest-badge>0</span></a>
+        <a href="messages.html" class="nav-link">Messages <span class="badge-count" data-message-badge>0</span></a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+        <div id="navAuthArea"></div>
+        <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="profiles.html" class="nav-link">Browse Profiles</a>
+    <a href="interests.html" class="nav-link">Interests & Matches</a>
+    <a href="messages.html" class="nav-link">Messages</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div id="mobileAuthArea" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;"></div>
+  </div>
+
+  <section class="page-banner">
+    <div class="container text-center">
+      <h1>Register Free on ShaadiMatch</h1>
+      <p>Complete the 4 simple steps below to create your verified matrimonial profile.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="register-container">
+        <!-- Progress Indicator -->
+        <div class="step-progress-wrap">
+          <div class="step-progress-bar">
+            <div class="step-progress-fill" id="stepProgressFill"></div>
+          </div>
+          <div class="step-indicators">
+            <div class="step-dot active" data-step-indicator="1"><span>1</span>Personal Info</div>
+            <div class="step-dot" data-step-indicator="2"><span>2</span>Family Details</div>
+            <div class="step-dot" data-step-indicator="3"><span>3</span>Education & Career</div>
+            <div class="step-dot" data-step-indicator="4"><span>4</span>Partner Preferences</div>
+          </div>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <!-- Step 1: Personal Information -->
+          <div class="form-step active" data-step="1">
+            <h2 class="mb-3"><i class="fa-solid fa-user text-primary"></i> Step 1: Personal Information</h2>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="regName">Full Name *</label>
+                <input type="text" id="regName" class="form-control" placeholder="e.g. Arvind Sundaram" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regEmail">Email Address *</label>
+                <input type="email" id="regEmail" class="form-control" placeholder="arvind@example.com" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regPassword">Password *</label>
+                <div class="password-field">
+                  <input type="password" id="regPassword" class="form-control" placeholder="Min 6 characters" required>
+                  <button type="button" class="password-toggle" data-toggle-password="regPassword"><i class="fa-regular fa-eye"></i></button>
+                </div>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regConfirmPassword">Confirm Password *</label>
+                <div class="password-field">
+                  <input type="password" id="regConfirmPassword" class="form-control" placeholder="Re-enter password" required>
+                  <button type="button" class="password-toggle" data-toggle-password="regConfirmPassword"><i class="fa-regular fa-eye"></i></button>
+                </div>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regGender">Gender *</label>
+                <select id="regGender" class="form-control" required>
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regAge">Age *</label>
+                <input type="number" id="regAge" class="form-control" min="18" max="65" placeholder="e.g. 27" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regHeight">Height *</label>
+                <select id="regHeight" class="form-control" required>
+                  <option value="">Select Height</option>
+                  <option value="5'2&quot;">5'2"</option>
+                  <option value="5'4&quot;">5'4"</option>
+                  <option value="5'6&quot;">5'6"</option>
+                  <option value="5'8&quot;">5'8"</option>
+                  <option value="5'10&quot;">5'10"</option>
+                  <option value="6'0&quot;">6'0"</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regMarital">Marital Status *</label>
+                <select id="regMarital" class="form-control" required>
+                  <option value="Never Married">Never Married</option>
+                  <option value="Divorced">Divorced</option>
+                  <option value="Widowed">Widowed</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regReligion">Religion *</label>
+                <select id="regReligion" class="form-control" required>
+                  <option value="">Select Religion</option>
+                  <option value="Hindu">Hindu</option>
+                  <option value="Christian">Christian</option>
+                  <option value="Muslim">Muslim</option>
+                  <option value="Jain">Jain</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regCaste">Caste / Community</label>
+                <input type="text" id="regCaste" class="form-control" placeholder="e.g. Iyer, Nair, Reddy">
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regTongue">Mother Tongue *</label>
+                <select id="regTongue" class="form-control" required>
+                  <option value="">Select Language</option>
+                  <option value="Tamil">Tamil</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Malayalam">Malayalam</option>
+                  <option value="Kannada">Kannada</option>
+                  <option value="Urdu">Urdu</option>
+                  <option value="Hindi">Hindi</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regLocation">City / Location *</label>
+                <input type="text" id="regLocation" class="form-control" placeholder="e.g. Chennai" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group" style="grid-column:1 / -1;">
+                <label for="regPhone">Mobile Number *</label>
+                <input type="tel" id="regPhone" class="form-control" placeholder="+91 98400 12345" required>
+                <span class="form-error"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Family Information -->
+          <div class="form-step" data-step="2">
+            <h2 class="mb-3"><i class="fa-solid fa-people-roof text-primary"></i> Step 2: Family Information</h2>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="regFather">Father's Name & Occupation *</label>
+                <input type="text" id="regFather" class="form-control" placeholder="e.g. R. Sundaram (Retired Officer)" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regMother">Mother's Name & Occupation *</label>
+                <input type="text" id="regMother" class="form-control" placeholder="e.g. Revathi Sundaram (Teacher)" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regSiblings">Siblings Details</label>
+                <input type="text" id="regSiblings" class="form-control" placeholder="e.g. 1 Younger Sister">
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regFamilyType">Family Type *</label>
+                <select id="regFamilyType" class="form-control" required>
+                  <option value="Nuclear">Nuclear Family</option>
+                  <option value="Joint">Joint Family</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regFamilyValues">Family Values *</label>
+                <select id="regFamilyValues" class="form-control" required>
+                  <option value="Moderate">Moderate</option>
+                  <option value="Traditional">Traditional</option>
+                  <option value="Liberal">Liberal</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regOrigin">Ancestral Origin *</label>
+                <input type="text" id="regOrigin" class="form-control" placeholder="e.g. Madurai, Tamil Nadu" required>
+                <span class="form-error"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Education & Career -->
+          <div class="form-step" data-step="3">
+            <h2 class="mb-3"><i class="fa-solid fa-graduation-cap text-primary"></i> Step 3: Education & Career</h2>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="regEducation">Highest Education *</label>
+                <select id="regEducation" class="form-control" required>
+                  <option value="">Select Degree</option>
+                  <option value="B.Tech / B.E.">B.Tech / B.E.</option>
+                  <option value="M.Tech / M.S.">M.Tech / M.S.</option>
+                  <option value="MBA">MBA</option>
+                  <option value="MBBS / MD">MBBS / MD</option>
+                  <option value="CA / Finance">CA / Finance</option>
+                  <option value="B.Arch / M.Sc">B.Arch / M.Sc</option>
+                  <option value="PhD">PhD</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regCollege">College / University *</label>
+                <input type="text" id="regCollege" class="form-control" placeholder="e.g. NIT Trichy" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regOccupation">Occupation Sector *</label>
+                <select id="regOccupation" class="form-control" required>
+                  <option value="">Select Occupation</option>
+                  <option value="Software / IT">Software / IT</option>
+                  <option value="Doctor / Medical">Doctor / Medical</option>
+                  <option value="Finance / Banking">Finance / Banking</option>
+                  <option value="Engineering / Architecture">Engineering / Architecture</option>
+                  <option value="Research / Design">Research / Design</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regCompany">Company / Organization *</label>
+                <input type="text" id="regCompany" class="form-control" placeholder="e.g. Infosys / Apollo Hospitals" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group" style="grid-column:1 / -1;">
+                <label for="regIncome">Annual Income</label>
+                <select id="regIncome" class="form-control">
+                  <option value="10 - 15 LPA">10 - 15 LPA</option>
+                  <option value="15 - 25 LPA" selected>15 - 25 LPA</option>
+                  <option value="25 - 40 LPA">25 - 40 LPA</option>
+                  <option value="40+ LPA">40+ LPA</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group" style="grid-column:1 / -1;">
+                <label for="regAbout">About Me *</label>
+                <textarea id="regAbout" rows="4" class="form-control" placeholder="Tell potential matches about your personality, hobbies, and values..." required></textarea>
+                <span class="form-error"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Partner Preferences -->
+          <div class="form-step" data-step="4">
+            <h2 class="mb-3"><i class="fa-solid fa-heart text-primary"></i> Step 4: Partner Preferences & Horoscope</h2>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="regPrefAge">Preferred Age Range *</label>
+                <select id="regPrefAge" class="form-control" required>
+                  <option value="22 - 26">22 - 26 yrs</option>
+                  <option value="24 - 29" selected>24 - 29 yrs</option>
+                  <option value="27 - 33">27 - 33 yrs</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regPrefReligion">Preferred Religion *</label>
+                <select id="regPrefReligion" class="form-control" required>
+                  <option value="Same as Mine">Same as Mine</option>
+                  <option value="Hindu">Hindu</option>
+                  <option value="Christian">Christian</option>
+                  <option value="Muslim">Muslim</option>
+                  <option value="Open to All">Open to All</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regPrefTongue">Preferred Mother Tongue *</label>
+                <select id="regPrefTongue" class="form-control" required>
+                  <option value="Tamil">Tamil</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Malayalam">Malayalam</option>
+                  <option value="Kannada">Kannada</option>
+                  <option value="Any South Indian">Any South Indian Language</option>
+                </select>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regPrefEducation">Preferred Education</label>
+                <input type="text" id="regPrefEducation" class="form-control" value="Graduate / Post Graduate">
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group" style="grid-column:1 / -1;">
+                <label for="regPrefLocation">Preferred Cities *</label>
+                <input type="text" id="regPrefLocation" class="form-control" placeholder="e.g. Chennai, Bengaluru, Hyderabad" required>
+                <span class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="regRashi">Your Rashi (Optional)</label>
+                <select id="regRashi" class="form-control">
+                  <option value="">Select Rashi</option>
+                  <option value="Mesha (Aries)">Mesha (Aries)</option>
+                  <option value="Vrishabha (Taurus)">Vrishabha (Taurus)</option>
+                  <option value="Mithuna (Gemini)">Mithuna (Gemini)</option>
+                  <option value="Karka (Cancer)">Karka (Cancer)</option>
+                  <option value="Simha (Leo)">Simha (Leo)</option>
+                  <option value="Kanya (Virgo)">Kanya (Virgo)</option>
+                  <option value="Tula (Libra)">Tula (Libra)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="regNakshatra">Your Nakshatra (Optional)</label>
+                <input type="text" id="regNakshatra" class="form-control" placeholder="e.g. Rohini, Ashwini">
+              </div>
+              <div class="form-group" style="grid-column:1 / -1;">
+                <label style="display:flex;align-items:center;gap:10px;text-transform:none;font-weight:500;">
+                  <input type="checkbox" id="regTerms" required>
+                  I confirm that the above details are accurate and agree to ShaadiMatch Privacy & Terms.
+                </label>
+                <span class="form-error"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-ghost" id="prevStepBtn"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+            <button type="button" class="btn btn-primary" id="nextStepBtn">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+            <button type="submit" class="btn btn-gold hidden" id="submitRegisterBtn"><i class="fa-solid fa-circle-check"></i> Create My Profile</button>
+          </div>
+        </form>
+
+        <p class="text-center mt-3 text-muted">
+          Already registered? <a href="login.html" class="text-primary" style="font-weight:700;">Login here</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 ShaadiMatch • Data Alcott Systems (WD-MAT-001).</span>
+        <span><a href="index.html">Home</a> • <a href="profiles.html">Browse Profiles</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

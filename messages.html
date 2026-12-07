@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages & Match Chat – ShaadiMatch</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/icons/logo.svg" alt="ShaadiMatch Logo">
+        <div>Shaadi<span>Match</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="profiles.html" class="nav-link">Browse Profiles</a>
+        <a href="interests.html" class="nav-link">Interests & Matches <span class="badge-count" data-interest-badge>0</span></a>
+        <a href="messages.html" class="nav-link">Messages <span class="badge-count" data-message-badge>0</span></a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+        <div id="navAuthArea"></div>
+        <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="profiles.html" class="nav-link">Browse Profiles</a>
+    <a href="interests.html" class="nav-link">Interests & Matches</a>
+    <a href="messages.html" class="nav-link">Messages</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div id="mobileAuthArea" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;"></div>
+  </div>
+
+  <main class="section" style="padding:34px 0 54px;">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;" class="mb-3">
+        <div>
+          <h1 style="font-size:2rem;">Member Conversations</h1>
+          <p class="text-muted">Private messaging with your Mutual Matches.</p>
+        </div>
+        <a href="interests.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-heart"></i> View All Matches</a>
+      </div>
+
+      <div class="chat-shell" id="chatShell">
+        <aside class="chat-sidebar">
+          <div class="chat-sidebar-header">
+            <input type="text" id="chatSearchInput" class="form-control" placeholder="Search matched profiles...">
+          </div>
+          <div class="chat-list" id="chatThreadList"></div>
+        </aside>
+
+        <section class="chat-main">
+          <div class="chat-header" id="chatHeader"></div>
+          <div class="chat-messages" id="chatMessagesArea"></div>
+
+          <div class="chat-icebreakers">
+            <button type="button" class="icebreaker-chip" data-icebreaker="Vanakkam! Glad we matched on ShaadiMatch.">Vanakkam! Glad we matched</button>
+            <button type="button" class="icebreaker-chip" data-icebreaker="Would you like to introduce our parents over a call?">Introduce our parents?</button>
+            <button type="button" class="icebreaker-chip" data-icebreaker="Tell me more about your hobbies and weekend routine!">Share hobbies?</button>
+          </div>
+
+          <form class="chat-input-bar" id="chatSendForm">
+            <input type="text" id="chatMessageInput" class="form-control" placeholder="Write a respectful message..." autocomplete="off" required>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 ShaadiMatch • Data Alcott Systems (WD-MAT-001).</span>
+        <span><a href="dashboard.html">Dashboard</a> • <a href="profiles.html">Browse Profiles</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/profiles.js"></script>
+  <script src="js/interests.js"></script>
+  <script src="js/messages.js"></script>
+</body>
+</html>
